@@ -1,0 +1,23 @@
+
+### Shell environment set up for Yoctoberry-Pi (Yocto 6.0 Wrynose) builds. ###
+
+You can now run 'bitbake <target>'
+
+Yoctoberry Custom Images (from meta-yoctoberry):
+    yoctoberry-image-minimal (Ultra-slim console image with rootfs size optimization)
+    yoctoberry-image-iot     (Headless Wi-Fi/BT + Dropbear SSH + yb-status RPi health CLI)
+
+Standard Raspberry Pi / OE-Core Image Targets:
+    core-image-base          (Console image + Wi-Fi/BT firmware & kernel modules)
+    core-image-minimal       (Minimal bootable BusyBox console image)
+    rpi-test-image           (core-image-base + Raspberry Pi hardware test suite)
+    core-image-full-cmdline  (Console image with full GNU command-line tools)
+    core-image-weston        (Wayland/Weston graphical image)
+
+Output SD card image location after build:
+    tmp/deploy/images/<machine>/<image>-<machine>.rootfs.wic.bz2
+
+Other commonly useful commands are:
+ - 'source ../setup-env.sh --list-machines' lists all supported Raspberry Pi boards
+ - 'bitbake-layers show-layers' lists active layers and priorities
+ - 'devtool' and 'recipetool' handle common recipe tasks

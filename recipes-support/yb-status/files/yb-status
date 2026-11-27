@@ -1,0 +1,38 @@
+#!/bin/sh
+# ==============================================================================
+# yb-status: Raspberry Pi Hardware, Thermal & System Health Monitor
+# ==============================================================================
+
+echo "============================================================"
+echo " Yoctoberry-Pi Board Status"
+echo "============================================================"
+
+if [ -f /etc/yoctoberry-release ]; then
+    . /etc/yoctoberry-release
+    echo " Release    : ${YOCTOBERRY_RELEASE} (${YOCTOBERRY_DISTRO})"
+    echo " Image      : ${YOCTOBERRY_IMAGE} (${YOCTOBERRY_MACHINE})"
+fi
+
+if [ -r /proc/device-tree/model ]; then
+    MODEL=$(tr -d '\0' < /proc/device-tree/model)
+    echo " Board      : ${MODEL}"
+fi
+
+echo " Kernel     : $(uname -sr)"
+echo " Uptime     : $(uptime)"
+
+if [ -r /sys/class/thermal/thermal_zone0/temp ]; then
+    RAW_TEMP=$(cat /sys/class/thermal/thermal_zone0/temp)
+    TEMP_C=$(awk "BEGIN {printf \"%.1f\", ${RAW_TEMP}/1000}")
+    echo " SoC Temp   : ${TEMP_C} C"
+fi
+
+if [ -r /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq ]; then
+    RAW_FREQ=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq)
+    FREQ_MHZ=$((RAW_FREQ / 1000))
+    echo " CPU Freq   : ${FREQ_MHZ} MHz"
+fi
+
+echo " Memory     : $(awk '/MemTotal/ {t=$2} /MemAvailable/ {a=$2} END {printf "%d MB free / %d MB total", a/1024, t/1024}' /proc/meminfo)"
+echo " Rootfs     : $(df -h / | awk 'NR==2 {printf "%s used of %s (%s)", $3, $2, $5}')"
+echo "============================================================"

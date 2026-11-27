@@ -1,0 +1,1 @@
+Yoctoberry-Pi build configuration (meta-yoctoberry) for Raspberry Pi on Yocto 6.0 LTS (Wrynose).
