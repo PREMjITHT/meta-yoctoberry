@@ -17,6 +17,8 @@
   - `yoctoberry-image-iot.bb` — Headless IoT image with Wi-Fi/BT, Dropbear SSH, I2C/GPIO tools, and `yb-status`
 - **`recipes-support/yb-status/`**
   - `yb-status_1.0.bb` — Installs `/usr/bin/yb-status` to inspect Raspberry Pi SoC temperature, CPU frequency, memory, and rootfs usage
+- **`recipes-support/sysledctl/`**
+  - `sysledctl_git.bb` — Builds and packages `libsysled` and the `sysledctl` LED colour/pattern control CLI from [`PREMjITHT/sysledctl`](https://github.com/PREMjITHT/sysledctl)
 - **`recipes-bsp/bootfiles/`**
   - `rpi-config_git.bbappend` — Enables fast-boot (`disable_splash=1`, `boot_delay=0`) in `config.txt`
 - **`setup-env.sh`** — Multi-board build environment setup script linked to workspace root by `repo sync`
