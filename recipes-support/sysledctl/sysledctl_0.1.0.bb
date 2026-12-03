@@ -4,11 +4,10 @@ HOMEPAGE = "https://github.com/PREMjITHT/sysledctl"
 BUGTRACKER = "https://github.com/PREMjITHT/sysledctl/issues"
 SECTION = "console/utils"
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=fac69a8daa5f9edfa1577ca72a01e723"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=2c6a0eadc3cb26eec5e1a9c930b7db12"
 
-# Once tag v0.1.0 is pushed to upstream, append ';tag=v${PV}' to SRC_URI
-SRC_URI = "git://github.com/PREMjITHT/sysledctl.git;protocol=https;branch=main"
-SRCREV = "4e522ee4d3d4361afc2c9b9cd0788ab12c41f781"
+SRC_URI = "git://github.com/PREMjITHT/sysledctl.git;protocol=https;branch=release/0.1;tag=v${PV}"
+SRCREV = "e398847a77dc9de66c05c644b230fc30fd2966cf"
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
 
 inherit meson pkgconfig
